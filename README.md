@@ -1,7 +1,7 @@
 
-  # Playful Foundation Website Design (Copy)
+  # Playful Alfeco Foundation Website Design (Copy)
 
-  This is a code bundle for Playful Foundation Website Design (Copy). The original project is available at https://www.figma.com/design/9QDcJul1C8YtkyhYv9zvxA/Playful-Foundation-Website-Design--Copy-.
+  This is a code bundle for Playful Alfeco Foundation Website Design (Copy). The original project is available at https://www.figma.com/design/9QDcJul1C8YtkyhYv9zvxA/Playful-Alfeco-Foundation-Website-Design--Copy-.
 
   ## Running the code
 

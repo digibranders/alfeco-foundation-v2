@@ -1,154 +1,172 @@
 import React from 'react';
-import { Phone, MapPin, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { MapPin, Phone, Mail, Facebook, Twitter, Youtube, Instagram, Linkedin, Sparkles, Send } from 'lucide-react';
 import { FadeIn } from '../components/FadeIn';
+import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
-// --- DECORATIVE SHAPES (Updated to Brand Colors) ---
-// Brand Colors: Red #C1272D, Teal #48B2A9, Orange #E8AB36, Grey #7E8083
+const FOUNDER = {
+  name: 'Alfeco Founder',
+  role: 'Founder & Chairman',
+  bio: 'Participating in development is very easy through the Alfeco Foundation. Help us identify a worthy cause of any kind that has a significant impact on development and growth! These projects must be passionate to you and be driven by you for us to consider partnering in any meaningful manner.',
+  img: 'https://images.unsplash.com/photo-1691275444617-e39b66beff40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBBZnJpY2FuJTIwYnVzaW5lc3NtYW4lMjBoZWFkc2hvdCUyMHBvcnRyYWl0fGVufDF8fHx8MTc3MjA4ODEzNnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+};
 
-const RedStar = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 50 50" className={className} fill="#C1272D" xmlns="http://www.w3.org/2000/svg">
-    <path d="M25 0 L31 19 L50 25 L31 31 L25 50 L19 31 L0 25 L19 19 Z" />
-  </svg>
-);
-
-const TealCloud = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 100 60" className={className} fill="#48B2A9" xmlns="http://www.w3.org/2000/svg">
-    <path d="M10,50 Q0,50 0,40 Q0,30 10,25 Q15,10 30,10 Q40,0 55,10 Q70,0 80,15 Q95,15 95,30 Q100,35 95,45 Q90,55 80,55 L10,55 Z" />
-  </svg>
-);
-
-const OrangeBurst = ({ className }: { className?: string }) => (
-   <svg viewBox="0 0 50 50" className={className} fill="#E8AB36" xmlns="http://www.w3.org/2000/svg">
-     <path d="M25 10 L28 20 L38 20 L30 26 L33 36 L25 30 L17 36 L20 26 L12 20 L22 20 Z" />
-   </svg>
- );
+const TEAM_MEMBERS = [
+  {
+    name: 'Team Member 1',
+    img: 'https://images.unsplash.com/photo-1739300293504-234817eead52?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBBZnJpY2FuJTIwYnVzaW5lc3N3b21hbiUyMHBvcnRyYWl0JTIwY29ycG9yYXRlfGVufDF8fHx8MTc3MjA4ODEzN3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+  },
+  {
+    name: 'Team Member 2',
+    img: 'https://images.unsplash.com/photo-1608009139974-b77b4d1b6933?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxTb3V0aCUyMEFmcmljYW4lMjBtYWxlJTIwZXhlY3V0aXZlJTIwcG9ydHJhaXQlMjBzdWl0fGVufDF8fHx8MTc3MjA4ODEzN3ww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+  },
+  {
+    name: 'Team Member 3',
+    img: 'https://images.unsplash.com/photo-1758599543120-4e462429a4d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjB3b21hbiUyMG9mZmljZSUyMGhlYWRzaG90JTIwY29ycG9yYXRlfGVufDF8fHx8MTc3MjA4ODEzOHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+  },
+  {
+    name: 'Team Member 4',
+    img: 'https://images.unsplash.com/photo-1550051414-003c9007794c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBZnJpY2FuJTIwbWFsZSUyMHByb2Zlc3Npb25hbCUyMHBvcnRyYWl0JTIwc21pbGluZ3xlbnwxfHx8fDE3NzIwODgxMzh8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
+  },
+];
 
 export function Contact() {
   return (
-    <div className="min-h-screen bg-[#EBF3F5] text-[#1A1A1A] font-sans pt-24 pb-24 px-6 md:px-12 relative overflow-hidden">
-      {/* Background Decor */}
-      <TealCloud className="absolute top-20 right-[10%] w-32 h-20 opacity-50 -z-10 rotate-12" />
-      <OrangeBurst className="absolute bottom-20 left-[5%] w-24 h-24 animate-spin-slow opacity-60 -z-10" />
+    <div className="min-h-screen text-[#1A1A1A] font-sans">
+      {/* Top Hero Section - Contact Us */}
+      <div className="bg-[#EBF3F5] pt-24 pb-20 px-6 md:px-12 relative overflow-hidden">
+        <div className="absolute top-10 right-10 w-64 h-64 bg-[#48B2A9]/8 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-10 w-48 h-48 bg-[#E8AB36]/8 rounded-full blur-3xl pointer-events-none" />
+        
+        <div className="max-w-4xl mx-auto text-center relative z-10">
+          <FadeIn direction="down">
+            
+            <h1 className="text-5xl md:text-7xl font-semibold text-[#1A1A1A] mb-6">
+              Contact Us
+            </h1>
+            <p className="text-[#1A1A1A]/50 max-w-2xl mx-auto text-lg">
+              Participating in development is very easy through the Alfeco Foundation. Help us identify a worthy cause of any kind that has a significant impact on development and growth!
+            </p>
+          </FadeIn>
+        </div>
+      </div>
 
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <FadeIn direction="down" className="flex flex-col md:flex-row justify-between items-end mb-16 relative">
-          <div className="relative">
-             <h1 className="text-6xl md:text-8xl font-black tracking-tight leading-[0.95] text-black">
-                Get In <br /> Touch
-                <RedStar className="inline-block w-12 h-12 ml-4 -mt-8 animate-spin-slow" />
-             </h1>
-          </div>
-          <p className="text-[#1A1A1A]/70 mt-6 md:mt-0 max-w-md text-right text-xl font-medium font-sans pl-6">
-            We'd love to hear from you. Questions, volunteering, or just saying hello.
-          </p>
-        </FadeIn>
+      {/* Team Members / Our Founder Section */}
+      <div className="relative bg-[#EBF3F5] overflow-hidden">
+        {/* Large greyscale background image */}
+        <div className="absolute inset-0 z-0">
+          <ImageWithFallback
+            src={FOUNDER.img}
+            alt={FOUNDER.name}
+            className="w-full h-full object-cover object-top grayscale opacity-15"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#EBF3F5] via-[#EBF3F5]/70 to-[#EBF3F5]" />
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Contact Info Card */}
-          <div className="lg:col-span-4 flex flex-col gap-6">
-             <FadeIn delay={0.1} direction="right">
-               <div className="bg-[#48B2A9] rounded-[32px] p-8 text-white relative overflow-hidden group hover:-translate-y-2 transition-transform duration-500">
-                  <div className="absolute top-0 right-0 p-8 opacity-20 transform rotate-12 group-hover:rotate-0 transition-transform duration-500">
-                     <MapPin className="w-24 h-24" />
+        
+      </div>
+
+      {/* Bottom Section - Get In Touch + Form */}
+      <div className="bg-white py-20 px-6 md:px-12 relative overflow-hidden bg-[#ebf3f5]">
+        <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-[#E8AB36]/5 rounded-full blur-3xl pointer-events-none" />
+        
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
+          {/* Left - Get In Touch Info */}
+          <FadeIn delay={0.1} direction="right">
+            <div>
+              <h2 className="text-3xl font-semibold text-[#1A1A1A] mb-4">Get In Touch</h2>
+              <p className="text-[#1A1A1A]/50 mb-10 max-w-md text-[18px]">
+                These projects must be passionate to you and be driven by you for us to consider partnering in any meaningful manner. Also remember no cause is too small or too big for Alfeco Foundation to consider partnering with you to bring about changes to people's lives!
+              </p>
+
+              {/* Contact Details */}
+              <div className="space-y-6 mb-10">
+                {[
+                  { icon: MapPin, label: 'Address', value: '29 Autumn Street, Edenburg, Sandton, 2128' },
+                  { icon: Phone, label: 'Phone Number', value: '011-9089440' },
+                  { icon: Mail, label: 'E-Mail', value: 'info@alfecofoundation.com' },
+                ].map(({ icon: Icon, label, value }) => (
+                  <div key={label} className="flex items-start gap-4 group">
+                    <div className="w-12 h-12 rounded-2xl bg-[#E8AB36]/10 flex items-center justify-center shrink-0 group-hover:bg-[#E8AB36] transition-all duration-500">
+                      <Icon className="w-5 h-5 text-[#E8AB36] group-hover:text-white transition-colors" />
+                    </div>
+                    <div>
+                      <p className="font-extrabold text-[#1A1A1A]">{label}</p>
+                      <p className="text-[#1A1A1A]/50">{value}</p>
+                    </div>
                   </div>
-                  <h3 className="text-sm font-bold uppercase tracking-widest mb-4 text-white/80">Visit Us</h3>
-                  <p className="text-2xl font-black leading-tight relative z-10">
-                     123 Alfeco Way,<br />
-                     Industrial Park,<br />
-                     Johannesburg
-                  </p>
-               </div>
-             </FadeIn>
-
-             <FadeIn delay={0.2} direction="right">
-               <div className="bg-[#E8AB36] rounded-[32px] p-8 text-[#1A1A1A] relative overflow-hidden group hover:-translate-y-2 transition-transform duration-500">
-                  <div className="absolute top-0 right-0 p-8 opacity-10 transform -rotate-12 group-hover:rotate-0 transition-transform duration-500">
-                     <Phone className="w-24 h-24" />
-                  </div>
-                  <h3 className="text-sm font-bold uppercase tracking-widest mb-4 text-[#1A1A1A]/60">Contact</h3>
-                  <div className="space-y-2 relative z-10">
-                     <p className="text-xl font-black hover:underline decoration-2 underline-offset-2 cursor-pointer">
-                        +27 11 123 4567
-                     </p>
-                     <p className="text-xl font-black hover:underline decoration-2 underline-offset-2 cursor-pointer break-all">
-                        info@alfecofoundation.org
-                     </p>
-                  </div>
-               </div>
-             </FadeIn>
-
-             <FadeIn delay={0.3} direction="right">
-               <div className="bg-white rounded-[32px] p-8 border-2 border-[#1A1A1A]/5">
-                 <h3 className="text-sm font-bold uppercase tracking-widest mb-6 text-[#C1272D]">Follow Us</h3>
-                 <div className="flex gap-4">
-                    {['Facebook', 'LinkedIn', 'Instagram'].map((social) => (
-                       <a key={social} href="#" className="text-[#1A1A1A] hover:text-[#C1272D] transition-all hover:scale-110 p-2" aria-label={social}>
-                          {social === 'Facebook' && (
-                             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                             </svg>
-                          )}
-                          {social === 'LinkedIn' && (
-                             <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                <rect x="2" y="9" width="4" height="12"></rect>
-                                <circle cx="4" cy="4" r="2"></circle>
-                             </svg>
-                          )}
-                          {social === 'Instagram' && (
-                             <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                             </svg>
-                          )}
-                       </a>
-                    ))}
-                 </div>
-               </div>
-             </FadeIn>
-          </div>
-
-          {/* Contact Form Card */}
-          <div className="lg:col-span-8">
-            <FadeIn delay={0.2} direction="left" className="h-full">
-              <div className="bg-white rounded-[40px] p-8 md:p-12 border-2 border-[#1A1A1A]/5 h-full relative overflow-hidden">
-                 {/* Decorative Circle */}
-                 <div className="absolute -top-24 -right-24 w-64 h-64 bg-[#C1272D]/5 rounded-full pointer-events-none"></div>
-
-                 <h2 className="text-3xl font-black mb-8 relative z-10">Send us a message</h2>
-
-                 <form className="space-y-8 relative z-10">
-                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                     <div className="group">
-                       <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2 ml-4">First Name</label>
-                       <input type="text" className="w-full bg-[#F5F5F5] rounded-full px-6 py-4 text-lg font-bold focus:bg-white focus:ring-2 focus:ring-[#C1272D] outline-none transition-all placeholder:font-normal" placeholder="John" />
-                     </div>
-                     <div className="group">
-                       <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2 ml-4">Last Name</label>
-                       <input type="text" className="w-full bg-[#F5F5F5] rounded-full px-6 py-4 text-lg font-bold focus:bg-white focus:ring-2 focus:ring-[#C1272D] outline-none transition-all placeholder:font-normal" placeholder="Doe" />
-                     </div>
-                   </div>
-                   
-                   <div className="group">
-                     <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2 ml-4">Email Address</label>
-                     <input type="email" className="w-full bg-[#F5F5F5] rounded-full px-6 py-4 text-lg font-bold focus:bg-white focus:ring-2 focus:ring-[#C1272D] outline-none transition-all placeholder:font-normal" placeholder="john@example.com" />
-                   </div>
-     
-                   <div className="group">
-                     <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2 ml-4">Message</label>
-                     <textarea rows={4} className="w-full bg-[#F5F5F5] rounded-[32px] px-6 py-4 text-lg font-bold focus:bg-white focus:ring-2 focus:ring-[#C1272D] outline-none transition-all resize-none placeholder:font-normal" placeholder="How can we help?"></textarea>
-                   </div>
-     
-                   <button type="submit" className="bg-[#1A1A1A] text-white font-bold py-4 px-10 rounded-full uppercase tracking-widest hover:bg-[#C1272D] transition-colors flex items-center gap-3 group translate-y-0 hover:-translate-y-1">
-                     Send Message <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                   </button>
-                 </form>
+                ))}
               </div>
-            </FadeIn>
-          </div>
+
+              {/* Follow Us */}
+              <div>
+                <p className="font-extrabold text-[#1A1A1A] mb-3">Follow Us:</p>
+                <div className="flex gap-3">
+                  {[
+                    { icon: Facebook, href: '#' },
+                    { icon: Twitter, href: '#' },
+                    { icon: Youtube, href: '#' },
+                    { icon: Instagram, href: 'https://www.instagram.com' },
+                  ].map(({ icon: Icon, href }, idx) => (
+                    <a
+                      key={idx}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-10 h-10 rounded-full bg-[#E8AB36]/10 flex items-center justify-center text-[#E8AB36] hover:bg-[#E8AB36] hover:text-white transition-all playful-btn"
+                    >
+                      <Icon className="w-5 h-5" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+
+          {/* Right - Send a Message Form */}
+          <FadeIn delay={0.2} direction="left">
+            <div className="bg-[#EBF3F5] rounded-[40px] p-8 md:p-10 shadow-playful">
+              <h2 className="text-3xl font-semibold text-[#1A1A1A] mb-8">
+                Send a Message
+              </h2>
+
+              <form className="space-y-6">
+                <div>
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    className="w-full bg-white border-0 rounded-2xl focus:ring-2 focus:ring-[#E8AB36] outline-none py-4 px-5 text-[#1A1A1A] placeholder:text-gray-400 transition-all shadow-sm"
+                  />
+                </div>
+                <div>
+                  <input
+                    type="email"
+                    placeholder="E-mail address"
+                    className="w-full bg-white border-0 rounded-2xl focus:ring-2 focus:ring-[#E8AB36] outline-none py-4 px-5 text-[#1A1A1A] placeholder:text-gray-400 transition-all shadow-sm"
+                  />
+                </div>
+                <div>
+                  <textarea
+                    rows={4}
+                    placeholder="Message"
+                    className="w-full bg-white border-0 rounded-2xl focus:ring-2 focus:ring-[#E8AB36] outline-none py-4 px-5 text-[#1A1A1A] placeholder:text-gray-400 transition-all resize-none shadow-sm"
+                  ></textarea>
+                </div>
+
+                <p className="text-xs text-gray-400">
+                  By Submitting, you agree to the processing of the personal data by Alfeco Foundation as described in the{' '}
+                  <a href="#" className="underline hover:text-[#E8AB36] transition-colors">Privacy Statement</a>.
+                </p>
+
+                <button
+                  type="submit"
+                  className="playful-btn inline-flex items-center gap-2 bg-[#E8AB36] text-white font-bold py-4 px-10 rounded-full uppercase tracking-widest hover:shadow-lg"
+                >
+                  <Send className="w-4 h-4" />
+                  Submit
+                </button>
+              </form>
+            </div>
+          </FadeIn>
         </div>
       </div>
     </div>
