@@ -63,7 +63,7 @@ export function About() {
                     {/* Left: Image + Quote */}
                     <div className="lg:col-span-5 sticky top-28">
                         <FadeIn>
-                            <div className="rounded-[48px] overflow-hidden relative bg-[#EBF3F5] mb-6 aspect-[4/5] shadow-premium playful-card hover:shadow-playful-hover">
+                            <div className="rounded-[48px] overflow-hidden relative bg-[#EBF3F5] mb-6 aspect-[4/5] shadow-premium playful-card">
                                 <img
                                     src={ceoImg}
                                     alt="Mr. Sachin Ahuja"
