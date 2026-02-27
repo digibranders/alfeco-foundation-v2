@@ -362,8 +362,6 @@ export function Layout() {
                 </p>
                 <div className="flex gap-3">
                   {[
-                    { icon: Facebook, label: 'Facebook' },
-                    { icon: Twitter, label: 'Twitter' },
                     { icon: Instagram, label: 'Instagram' },
                     { icon: Linkedin, label: 'LinkedIn' },
                   ].map(({ icon: Icon, label }) => (
