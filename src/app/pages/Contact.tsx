@@ -31,15 +31,15 @@ const TEAM_MEMBERS = [
 
 export function Contact() {
   return (
-    <div className="min-h-screen text-[#1A1A1A] font-sans">
+    <div className="text-[#1A1A1A] font-sans">
       {/* Top Hero Section - Contact Us */}
-      <div className="bg-[#EBF3F5] pt-24 pb-20 px-6 md:px-12 relative overflow-hidden">
+      <div className="bg-[#ffffff] pt-24 pb-20 px-6 md:px-12 relative overflow-hidden">
         <div className="absolute top-10 right-10 w-64 h-64 bg-[#48B2A9]/8 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-10 w-48 h-48 bg-[#E8AB36]/8 rounded-full blur-3xl pointer-events-none" />
-        
+
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <FadeIn direction="down">
-            
+
             <h1 className="text-5xl md:text-7xl font-semibold text-[#1A1A1A] mb-6">
               Contact Us
             </h1>
@@ -62,13 +62,13 @@ export function Contact() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#EBF3F5] via-[#EBF3F5]/70 to-[#EBF3F5]" />
         </div>
 
-        
+
       </div>
 
       {/* Bottom Section - Get In Touch + Form */}
-      <div className="bg-white py-20 px-6 md:px-12 relative overflow-hidden bg-[#ebf3f5]">
+      <div className="bg-white pt-20 pb-10 px-6 md:px-12 relative overflow-hidden bg-[#ebf3f5]">
         <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-[#E8AB36]/5 rounded-full blur-3xl pointer-events-none" />
-        
+
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
           {/* Left - Get In Touch Info */}
           <FadeIn delay={0.1} direction="right">
@@ -102,9 +102,7 @@ export function Contact() {
                 <p className="font-extrabold text-[#1A1A1A] mb-3">Follow Us:</p>
                 <div className="flex gap-3">
                   {[
-                    { icon: Facebook, href: '#' },
-                    { icon: Twitter, href: '#' },
-                    { icon: Youtube, href: '#' },
+                    { icon: Linkedin, href: '#' },
                     { icon: Instagram, href: 'https://www.instagram.com' },
                   ].map(({ icon: Icon, href }, idx) => (
                     <a
